@@ -182,8 +182,8 @@ class NeonEventMock:
         event_name: str = "Test Class",
         teacher: str = "John Doe",
         date: str = None,
-        start_time: str = "10:00:00",
-        end_time: str = "12:00:00",
+        start_time: str = "10:00:00 AM Central Time - Chicago",
+        end_time: str = "12:00:00 PM Central Time - Chicago",
         capacity: int = 10,
     ):
         self.event_id = event_id if event_id is not None else random.randint(10000, 99999)
