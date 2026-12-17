@@ -211,4 +211,19 @@ class TestDailyClassReminders:
         email_message = self.mock_smtp.send_message.call_args[0][0]
         assert email_message["To"] == "classes@asmbly.org"
 
+    def test_email_shows_start_time(
+        self, requests_mock, mock_teachers_file
+    ):
+        """Test that the start time from Neon is shown in 12-hour form"""
+        event = NeonEventMock(start_time="07:00:00 PM Central Time - Chicago")
+
+        NeonEventMock.mock_events(requests_mock, [event])
+
+        import dailyClassReminder
+        dailyClassReminder.main()
+
+        assert self.mock_smtp.send_message.call_count == 1
+        email_body = self.mock_smtp.send_message.call_args[0][0].as_string()
+        assert "Time: 07:00 PM" in email_body
+
 

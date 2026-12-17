@@ -183,7 +183,7 @@ def main():
                 raw_date = event["Event Start Date"]
                 datetime_date = datetime.datetime.strptime(raw_date, "%Y-%m-%d").date()
                 formatted_date = datetime.date.strftime(datetime_date, "%B %d")
-                start_time = datetime.datetime.strptime(raw_time, "%H:%M:%S").strftime(
+                start_time = datetime.datetime.strptime(raw_time, "%I:%M:%S %p Central Time - Chicago").strftime(
                     "%I:%M %p"
                 )
                 if datetime_date == TODAY:
